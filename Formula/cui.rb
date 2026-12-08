@@ -3,7 +3,7 @@ class Cui < Formula
   homepage "https://github.com/Ethernium/homebrew-tap"
   url "https://github.com/Ethernium/homebrew-tap/releases/download/cui-v0.1.0/cui-0.1.0-darwin-arm64.tar.gz"
   version "0.1.0"
-  sha256 "f6eefde1a714721d99254446d8728c5dc32be971464284c3bc895407ad1a7fab"
+  sha256 "d4982f9bd50960c8a5ea6eb0859002d0f3d90692019ac0f51e5161c0ce82d488"
   license "MIT"
 
   depends_on :macos
