@@ -2,8 +2,7 @@ cask "librecad" do
   version "2.2.1.6"
   sha256 "2c5049f5d38346b6152e5b000bb60060f3a2113484bba4bcb388cb690f275879"
 
-  url "https://github.com/LibreCAD/LibreCAD/releases/download/v#{version}/LibreCAD-v#{version}-arm64.dmg",
-      verified: "github.com/LibreCAD/LibreCAD/"
+  url "https://github.com/LibreCAD/LibreCAD/releases/download/v#{version}/LibreCAD-v#{version}-arm64.dmg"
   name "LibreCAD"
   desc "2D CAD application"
   homepage "https://librecad.org/"
