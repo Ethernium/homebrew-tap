@@ -1,6 +1,6 @@
 cask "wallux" do
-  version "2.13.9"
-  sha256 "1a5259671060482ef99cf276e51dff1b46595dc85741e02cbbab8ae31a0ec4d6"
+  version "2.14.0"
+  sha256 "573ad2338e0b9217110bb61de9b5d342c3e6249bd93f1c942d7740d40723b321"
 
   url "https://api.wallux.app/updates/Wallux-#{version}.dmg"
   name "Wallux"
