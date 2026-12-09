@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# 1. Block direct pushes to main
+while read -r _local_ref _local_sha remote_ref _remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "ERROR: Direct pushes to 'main' are disabled. Push a PR branch instead." >&2
+    exit 1
+  fi
+done
+
+if ! command -v brew >/dev/null 2>&1; then
+  echo "WARNING: 'brew' not found in PATH; skipping Homebrew style/audit checks." >&2
+  exit 0
+fi
+
+TAP_NAME="ethernium/tap"
+
+# 2. Style check across the entire tap
+echo "==> Running brew style ${TAP_NAME}..."
+brew style "${TAP_NAME}"
+
+# 3. Audit changed casks and formulae against origin/main
+CHANGED_FILES=$(git diff --name-only origin/main...HEAD -- 'Casks/*.rb' 'Formula/*.rb' 2>/dev/null || true)
+
+if [ -n "$CHANGED_FILES" ]; then
+  while IFS= read -r file; do
+    [ -f "$file" ] || continue
+    name=$(basename "$file" .rb)
+    if [ "$name" = "aseprite" ]; then
+      echo "==> Skipping --strict audit for source-building cask '${name}' (running brew audit --online)..."
+      brew audit --online "${TAP_NAME}/${name}"
+    else
+      echo "==> Running brew audit --strict --online ${TAP_NAME}/${name}..."
+      brew audit --strict --online "${TAP_NAME}/${name}"
+    fi
+  done <<< "$CHANGED_FILES"
+fi
+
+echo "==> All pre-push checks passed."

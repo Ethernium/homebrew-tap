@@ -26,6 +26,7 @@ jobs:
         id: livecheck
         env:
           HOMEBREW_GITHUB_API_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+          HOMEBREW_NO_COLOR: "1"
         run: |
           OUTPUT=$(brew livecheck --tap="$GITHUB_REPOSITORY" --newer-only --quiet || true)
           {
@@ -47,6 +48,7 @@ jobs:
         if: steps.livecheck.outputs.outdated == 'true'
         env:
           HOMEBREW_GITHUB_API_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+          HOMEBREW_NO_COLOR: "1"
         run: |
           echo "${{ steps.livecheck.outputs.output }}" | while IFS= read -r line; do
             item_name=$(echo "$line" | cut -d: -f1 | xargs)
